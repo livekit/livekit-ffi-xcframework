@@ -1921,12 +1921,11 @@ public func selfTestWsEcho(url: String, payload: Data) async throws -> Data {
  * Register the process-wide HTTP client. Call once at startup, before the first
  * request. A later call is ignored (first registration wins).
  */
-public func setHttpClient(c: HttpClient) {
-    try! rustCall {
-        uniffi_livekit_net_fn_func_set_http_client(
-            FfiConverterTypeHttpClient_lower(c), $0
-        )
-    }
+public func setHttpClient(c: HttpClient) { try! rustCall {
+    uniffi_livekit_net_fn_func_set_http_client(
+        FfiConverterTypeHttpClient_lower(c), $0
+    )
+}
 }
 
 /**
@@ -1936,12 +1935,11 @@ public func setHttpClient(c: HttpClient) {
  * Independent of [`set_http_client`]: a consumer that only needs HTTP (e.g. a
  * token source) can register that alone, and vice versa.
  */
-public func setWsClient(c: WsClient) {
-    try! rustCall {
-        uniffi_livekit_net_fn_func_set_ws_client(
-            FfiConverterTypeWsClient_lower(c), $0
-        )
-    }
+public func setWsClient(c: WsClient) { try! rustCall {
+    uniffi_livekit_net_fn_func_set_ws_client(
+        FfiConverterTypeWsClient_lower(c), $0
+    )
+}
 }
 
 private enum InitializationResult {
