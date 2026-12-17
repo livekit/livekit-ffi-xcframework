@@ -682,24 +682,22 @@ open class TelemetryInstrumentImpl: TelemetryInstrument, @unchecked Sendable {
     /**
      * Runs once, at install.
      */
-    open func start() {
-        try! rustCall {
-            uniffi_livekit_telemetry_fn_method_telemetryinstrument_start(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func start() { try! rustCall {
+        uniffi_livekit_telemetry_fn_method_telemetryinstrument_start(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
      * Runs once, at replace, uninstall or opt-out, while its pipeline is still the installed one
      * (except at the opt-out, after which a last record goes nowhere).
      */
-    open func stop() {
-        try! rustCall {
-            uniffi_livekit_telemetry_fn_method_telemetryinstrument_stop(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func stop() { try! rustCall {
+        uniffi_livekit_telemetry_fn_method_telemetryinstrument_stop(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 }
 
