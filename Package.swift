@@ -24,8 +24,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "RustLiveKitFFI",
-            url: "https://github.com/livekit/livekit-ffi-xcframework/releases/download/0.18.0/RustLiveKitFFI.xcframework.zip",
-            checksum: "3dc084c07f19144f829097da72b6b0f0a4231d1680b7f3d53e82741865202615"
+            url: "https://github.com/livekit/livekit-ffi-xcframework/releases/download/0.20.0/RustLiveKitFFI.xcframework.zip",
+            checksum: "d7e4fa1d131a0287d09228594070c14fbd44c75206999897f8f49a78f6480889"
         )
     ],
     // Workaround for cargo-swift pinning uniffi_bindgen 0.31.1: its generated
