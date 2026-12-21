@@ -722,12 +722,11 @@ open class ByteStreamReader: ByteStreamReaderProtocol, @unchecked Sendable {
     /**
      * Stops reading the stream. See [`TextStreamReader::close`].
      */
-    open func close() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_bytestreamreader_close(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func close() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_bytestreamreader_close(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -1137,12 +1136,11 @@ open class DataTrackStream: DataTrackStreamProtocol, @unchecked Sendable {
      * A pending or later `next()` returns `None`. Idempotent, and returns at once, so it is safe
      * to call from a cancellation handler.
      */
-    open func close() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_datatrackstream_close(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func close() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_datatrackstream_close(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -1338,25 +1336,23 @@ open class IncomingDataStreamManager: IncomingDataStreamManagerProtocol, @unchec
      * disconnect). Handler wiring on the foreign side survives, so streams that arrive later
      * (e.g. after a reconnect) are still processed.
      */
-    open func abortAllStreams() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingdatastreammanager_abort_all_streams(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func abortAllStreams() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingdatastreammanager_abort_all_streams(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
      * Aborts open incoming streams sent by `identity` (e.g. when that participant disconnects
      * mid-send), so their readers error instead of hanging.
      */
-    open func abortStreamsFrom(identity: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingdatastreammanager_abort_streams_from(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(identity), $0
-            )
-        }
+    open func abortStreamsFrom(identity: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingdatastreammanager_abort_streams_from(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(identity), $0
+        )
+    }
     }
 
     /**
@@ -1372,14 +1368,13 @@ open class IncomingDataStreamManager: IncomingDataStreamManagerProtocol, @unchec
      * the type they decrypted with, letting the manager reject chunks whose encryption doesn't
      * match their stream's header ([`DataStreamError::EncryptionTypeMismatch`]).
      */
-    open func handlePacketReceived(packet: Bytes, encryptionType: EncryptionType) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingdatastreammanager_handle_packet_received(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeBytes_lower(packet),
-                FfiConverterTypeEncryptionType_lower(encryptionType), $0
-            )
-        }
+    open func handlePacketReceived(packet: Bytes, encryptionType: EncryptionType) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingdatastreammanager_handle_packet_received(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeBytes_lower(packet),
+            FfiConverterTypeEncryptionType_lower(encryptionType), $0
+        )
+    }
     }
 
     /**
@@ -1534,27 +1529,25 @@ open class IncomingDataStreamManagerDelegateImpl: IncomingDataStreamManagerDeleg
     /**
      * A byte stream was opened by `identity` and is ready to be read.
      */
-    open func onByteStreamOpened(reader: ByteStreamReader, identity: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingdatastreammanagerdelegate_on_byte_stream_opened(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeByteStreamReader_lower(reader),
-                FfiConverterString.lower(identity), $0
-            )
-        }
+    open func onByteStreamOpened(reader: ByteStreamReader, identity: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingdatastreammanagerdelegate_on_byte_stream_opened(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeByteStreamReader_lower(reader),
+            FfiConverterString.lower(identity), $0
+        )
+    }
     }
 
     /**
      * A text stream was opened by `identity` and is ready to be read.
      */
-    open func onTextStreamOpened(reader: TextStreamReader, identity: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingdatastreammanagerdelegate_on_text_stream_opened(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeTextStreamReader_lower(reader),
-                FfiConverterString.lower(identity), $0
-            )
-        }
+    open func onTextStreamOpened(reader: TextStreamReader, identity: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingdatastreammanagerdelegate_on_text_stream_opened(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeTextStreamReader_lower(reader),
+            FfiConverterString.lower(identity), $0
+        )
+    }
     }
 
     /**
@@ -1565,14 +1558,13 @@ open class IncomingDataStreamManagerDelegateImpl: IncomingDataStreamManagerDeleg
      * Hosts delivering streams on ordered topics use this to know when a stream's handler chain
      * can advance — a stream that is still open must not block streams opened after it forever.
      */
-    open func onStreamClosed(streamId: String, identity: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingdatastreammanagerdelegate_on_stream_closed(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(streamId),
-                FfiConverterString.lower(identity), $0
-            )
-        }
+    open func onStreamClosed(streamId: String, identity: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingdatastreammanagerdelegate_on_stream_closed(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(streamId),
+            FfiConverterString.lower(identity), $0
+        )
+    }
     }
 }
 
@@ -1832,12 +1824,11 @@ open class IncomingStreamQueue: IncomingStreamQueueProtocol, @unchecked Sendable
      * Wakes a pending [`Self::next_opened_stream`] or [`Self::next_closed_stream`] with `None`.
      * See [`OutgoingPacketQueue::close`].
      */
-    open func close() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_incomingstreamqueue_close(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func close() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_incomingstreamqueue_close(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -1929,6 +1920,14 @@ public func FfiConverterTypeIncomingStreamQueue_lower(_ value: IncomingStreamQue
  */
 public protocol LocalDataTrackProtocol: AnyObject, Sendable {
     /**
+     * Whether the track may have subscribers.
+     *
+     * Returns `false` only once the SFU has reported that no participant subscribes to the
+     * track (data track dynacast); `try_push` then drops frames instead of sending them.
+     */
+    func hasSubscribers() -> Bool
+
+    /**
      * Information about the data track.
      */
     func info() -> DataTrackInfo
@@ -2013,6 +2012,20 @@ open class LocalDataTrack: LocalDataTrackProtocol, @unchecked Sendable {
     }
 
     /**
+     * Whether the track may have subscribers.
+     *
+     * Returns `false` only once the SFU has reported that no participant subscribes to the
+     * track (data track dynacast); `try_push` then drops frames instead of sending them.
+     */
+    open func hasSubscribers() -> Bool {
+        try! FfiConverterBool.lift(try! rustCall {
+            uniffi_livekit_ffi_fn_method_localdatatrack_has_subscribers(
+                self.uniffiCloneHandle(), $0
+            )
+        })
+    }
+
+    /**
      * Information about the data track.
      */
     open func info() -> DataTrackInfo {
@@ -2037,24 +2050,22 @@ open class LocalDataTrack: LocalDataTrackProtocol, @unchecked Sendable {
     /**
      * Try pushing a frame to subscribers of the track.
      */
-    open func tryPush(frame: DataTrackFrame) throws {
-        try rustCallWithError(FfiConverterTypePushFrameErrorReason_lift) {
-            uniffi_livekit_ffi_fn_method_localdatatrack_try_push(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeDataTrackFrame_lower(frame), $0
-            )
-        }
+    open func tryPush(frame: DataTrackFrame) throws { try rustCallWithError(FfiConverterTypePushFrameErrorReason_lift) {
+        uniffi_livekit_ffi_fn_method_localdatatrack_try_push(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeDataTrackFrame_lower(frame), $0
+        )
+    }
     }
 
     /**
      * Unpublishes the track.
      */
-    open func unpublish() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_localdatatrack_unpublish(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func unpublish() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_localdatatrack_unpublish(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -2124,6 +2135,11 @@ public func FfiConverterTypeLocalDataTrack_lower(_ value: LocalDataTrack) -> UIn
  * System for managing data track publications.
  */
 public protocol LocalDataTrackManagerProtocol: AnyObject, Sendable {
+    /**
+     * Handles a serialized `DataTrackDemandUpdate` signal response from the SFU.
+     */
+    func handleSfuDemandUpdate(res: Data) throws
+
     /**
      * Handles a serialized `PublishDataTrackResponse` signal response from the SFU.
      */
@@ -2221,27 +2237,36 @@ open class LocalDataTrackManager: LocalDataTrackManagerProtocol, @unchecked Send
     }
 
     /**
+     * Handles a serialized `DataTrackDemandUpdate` signal response from the SFU.
+     */
+    open func handleSfuDemandUpdate(res: Data) throws { try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
+        uniffi_livekit_ffi_fn_method_localdatatrackmanager_handle_sfu_demand_update(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(res), $0
+        )
+    }
+    }
+
+    /**
      * Handles a serialized `PublishDataTrackResponse` signal response from the SFU.
      */
-    open func handleSfuPublishResponse(res: Data) throws {
-        try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
-            uniffi_livekit_ffi_fn_method_localdatatrackmanager_handle_sfu_publish_response(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(res), $0
-            )
-        }
+    open func handleSfuPublishResponse(res: Data) throws { try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
+        uniffi_livekit_ffi_fn_method_localdatatrackmanager_handle_sfu_publish_response(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(res), $0
+        )
+    }
     }
 
     /**
      * Handles a serialized `RequestResponse` signal response from the SFU.
      */
-    open func handleSfuRequestResponse(res: Data) throws {
-        try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
-            uniffi_livekit_ffi_fn_method_localdatatrackmanager_handle_sfu_request_response(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(res), $0
-            )
-        }
+    open func handleSfuRequestResponse(res: Data) throws { try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
+        uniffi_livekit_ffi_fn_method_localdatatrackmanager_handle_sfu_request_response(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(res), $0
+        )
+    }
     }
 
     /**
@@ -2291,12 +2316,11 @@ open class LocalDataTrackManager: LocalDataTrackManagerProtocol, @unchecked Send
      * to be recognized by the SFU. Each republished track will be assigned a new SID.
 
      */
-    open func republishTracks() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_localdatatrackmanager_republish_tracks(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func republishTracks() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_localdatatrackmanager_republish_tracks(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 }
 
@@ -2411,25 +2435,23 @@ open class LocalDataTrackManagerDelegateImpl: LocalDataTrackManagerDelegate, @un
     /**
      * Encoded signal request to be forwarded to the SFU.
      */
-    open func onSignalRequest(request: Data) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_localdatatrackmanagerdelegate_on_signal_request(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(request), $0
-            )
-        }
+    open func onSignalRequest(request: Data) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_localdatatrackmanagerdelegate_on_signal_request(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(request), $0
+        )
+    }
     }
 
     /**
      * Packets available to be sent over the data channel transport.
      */
-    open func onPacketsAvailable(packets: [Bytes]) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_localdatatrackmanagerdelegate_on_packets_available(
-                self.uniffiCloneHandle(),
-                FfiConverterSequenceTypeBytes.lower(packets), $0
-            )
-        }
+    open func onPacketsAvailable(packets: [Bytes]) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_localdatatrackmanagerdelegate_on_packets_available(
+            self.uniffiCloneHandle(),
+            FfiConverterSequenceTypeBytes.lower(packets), $0
+        )
+    }
     }
 }
 
@@ -2653,12 +2675,11 @@ open class OutgoingBatchAck: OutgoingBatchAckProtocol, @unchecked Sendable {
      *
      * Only the first of [`Self::complete`] and [`Self::fail`] counts.
      */
-    open func complete() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_outgoingbatchack_complete(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func complete() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_outgoingbatchack_complete(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -2666,13 +2687,12 @@ open class OutgoingBatchAck: OutgoingBatchAckProtocol, @unchecked Sendable {
      *
      * Only the first of [`Self::complete`] and [`Self::fail`] counts.
      */
-    open func fail(reason: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_outgoingbatchack_fail(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(reason), $0
-            )
-        }
+    open func fail(reason: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_outgoingbatchack_fail(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(reason), $0
+        )
+    }
     }
 }
 
@@ -3293,12 +3313,11 @@ open class OutgoingPacketQueue: OutgoingPacketQueueProtocol, @unchecked Sendable
      * Call this before releasing the queue: a caller blocked in `next_batch` is holding a pointer
      * to it, so freeing it first is a use-after-free.
      */
-    open func close() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_outgoingpacketqueue_close(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func close() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_outgoingpacketqueue_close(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -3505,13 +3524,12 @@ open class RemoteDataTrack: RemoteDataTrackProtocol, @unchecked Sendable {
      * set at any time. New options take affect with the next received packet.
 
      */
-    open func setPipelineOptions(options: RemoteDataTrackPipelineOptions) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_remotedatatrack_set_pipeline_options(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeRemoteDataTrackPipelineOptions_lower(options), $0
-            )
-        }
+    open func setPipelineOptions(options: RemoteDataTrackPipelineOptions) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_remotedatatrack_set_pipeline_options(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeRemoteDataTrackPipelineOptions_lower(options), $0
+        )
+    }
     }
 
     /**
@@ -3725,13 +3743,12 @@ open class RemoteDataTrackManager: RemoteDataTrackManagerProtocol, @unchecked Se
     /**
      * Handles a encoded packet received over the data channel.
      */
-    open func handlePacketReceived(packet: Bytes) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_packet_received(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeBytes_lower(packet), $0
-            )
-        }
+    open func handlePacketReceived(packet: Bytes) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_packet_received(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeBytes_lower(packet), $0
+        )
+    }
     }
 
     /**
@@ -3741,13 +3758,12 @@ open class RemoteDataTrackManager: RemoteDataTrackManagerProtocol, @unchecked Se
      * track publications by remote participants.
 
      */
-    open func handleSfuJoinResponse(res: Data) throws {
-        try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_sfu_join_response(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(res), $0
-            )
-        }
+    open func handleSfuJoinResponse(res: Data) throws { try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_sfu_join_response(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(res), $0
+        )
+    }
     }
 
     /**
@@ -3760,26 +3776,24 @@ open class RemoteDataTrackManager: RemoteDataTrackManagerProtocol, @unchecked Se
      * local participant from being treated as remote tracks.
 
      */
-    open func handleSfuParticipantUpdate(res: Data, localParticipantIdentity: String) throws {
-        try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_sfu_participant_update(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(res),
-                FfiConverterString.lower(localParticipantIdentity), $0
-            )
-        }
+    open func handleSfuParticipantUpdate(res: Data, localParticipantIdentity: String) throws { try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_sfu_participant_update(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(res),
+            FfiConverterString.lower(localParticipantIdentity), $0
+        )
+    }
     }
 
     /**
      * Handles a serialized `DataTrackSubscriberHandles` signal response from the SFU.
      */
-    open func handleSubscriberHandles(res: Data) throws {
-        try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_subscriber_handles(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(res), $0
-            )
-        }
+    open func handleSubscriberHandles(res: Data) throws { try rustCallWithError(FfiConverterTypeHandleSignalResponseError_lift) {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanager_handle_subscriber_handles(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(res), $0
+        )
+    }
     }
 
     /**
@@ -3789,12 +3803,11 @@ open class RemoteDataTrackManager: RemoteDataTrackManagerProtocol, @unchecked Se
      * are subscribed to locally.
 
      */
-    open func resendSubscriptionUpdates() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanager_resend_subscription_updates(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func resendSubscriptionUpdates() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanager_resend_subscription_updates(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 }
 
@@ -3919,13 +3932,12 @@ open class RemoteDataTrackManagerDelegateImpl: RemoteDataTrackManagerDelegate, @
     /**
      * Encoded signal request to be forwarded to the SFU.
      */
-    open func onSignalRequest(request: Data) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanagerdelegate_on_signal_request(
-                self.uniffiCloneHandle(),
-                FfiConverterData.lower(request), $0
-            )
-        }
+    open func onSignalRequest(request: Data) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanagerdelegate_on_signal_request(
+            self.uniffiCloneHandle(),
+            FfiConverterData.lower(request), $0
+        )
+    }
     }
 
     /**
@@ -3936,25 +3948,23 @@ open class RemoteDataTrackManagerDelegateImpl: RemoteDataTrackManagerDelegate, @
      * with [`RemoteDataTrack::subscribe`] if desired.
 
      */
-    open func onTrackPublished(track: RemoteDataTrack) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanagerdelegate_on_track_published(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeRemoteDataTrack_lower(track), $0
-            )
-        }
+    open func onTrackPublished(track: RemoteDataTrack) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanagerdelegate_on_track_published(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeRemoteDataTrack_lower(track), $0
+        )
+    }
     }
 
     /**
      * A track with the given SID has been unpublished by a remote participant.
      */
-    open func onTrackUnpublished(sid: DataTrackSid) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_remotedatatrackmanagerdelegate_on_track_unpublished(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeDataTrackSid_lower(sid), $0
-            )
-        }
+    open func onTrackUnpublished(sid: DataTrackSid) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_remotedatatrackmanagerdelegate_on_track_unpublished(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeDataTrackSid_lower(sid), $0
+        )
+    }
     }
 }
 
@@ -4898,13 +4908,12 @@ open class StreamProgressDelegateImpl: StreamProgressDelegate, @unchecked Sendab
      * It must not throw. The method returns no error, so UniFFI turns an exception from a Kotlin
      * or Dart implementation into a Rust panic, and the release profile aborts the process.
      */
-    open func onProgress(progress: StreamProgress) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_streamprogressdelegate_on_progress(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeStreamProgress_lower(progress), $0
-            )
-        }
+    open func onProgress(progress: StreamProgress) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_streamprogressdelegate_on_progress(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeStreamProgress_lower(progress), $0
+        )
+    }
     }
 }
 
@@ -5141,28 +5150,26 @@ open class TelemetryExportQueue: TelemetryExportQueueProtocol, @unchecked Sendab
      * The collector's answer to the request with `id`, whatever its status; the core classifies
      * it. An unknown or stale `id` (already answered, or given up on) is ignored.
      */
-    open func complete(id: UInt64, response: ExportResponse) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryexportqueue_complete(
-                self.uniffiCloneHandle(),
-                FfiConverterUInt64.lower(id),
-                FfiConverterTypeExportResponse_lower(response), $0
-            )
-        }
+    open func complete(id: UInt64, response: ExportResponse) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryexportqueue_complete(
+            self.uniffiCloneHandle(),
+            FfiConverterUInt64.lower(id),
+            FfiConverterTypeExportResponse_lower(response), $0
+        )
+    }
     }
 
     /**
      * The request with `id` got no answer (network error, timeout, invalid URL). An unknown or
      * stale `id` is ignored.
      */
-    open func fail(id: UInt64, error: ExportError) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryexportqueue_fail(
-                self.uniffiCloneHandle(),
-                FfiConverterUInt64.lower(id),
-                FfiConverterTypeExportError_lower(error), $0
-            )
-        }
+    open func fail(id: UInt64, error: ExportError) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryexportqueue_fail(
+            self.uniffiCloneHandle(),
+            FfiConverterUInt64.lower(id),
+            FfiConverterTypeExportError_lower(error), $0
+        )
+    }
     }
 
     /**
@@ -5176,12 +5183,11 @@ open class TelemetryExportQueue: TelemetryExportQueueProtocol, @unchecked Sendab
      * replacement returns [`TelemetryError::AtCapacity`].
      * (Not `close`: UniFFI's Kotlin objects already have `AutoCloseable.close`.)
      */
-    open func finish() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryexportqueue_finish(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func finish() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryexportqueue_finish(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -5430,25 +5436,23 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
      * The session ended for good (not a reconnect): `lk.room.disconnected`, once; a repeated call
      * is a no-op until the session starts a new `lk.connect`.
      */
-    open func disconnected(reason: DisconnectReason) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_disconnected(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeDisconnectReason_lower(reason), $0
-            )
-        }
+    open func disconnected(reason: DisconnectReason) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_disconnected(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeDisconnectReason_lower(reason), $0
+        )
+    }
     }
 
     /**
      * An SDK event filed under this session.
      */
-    open func emit(event: TelemetryEvent) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_emit(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeTelemetryEvent_lower(event), $0
-            )
-        }
+    open func emit(event: TelemetryEvent) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_emit(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeTelemetryEvent_lower(event), $0
+        )
+    }
     }
 
     /**
@@ -5458,87 +5462,81 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
      * anything else is rejected and counted. Values are exported as given: unlike log bodies,
      * they are not masked for credentials.
      */
-    open func emitCustom(name: String, attributes: [String: String]) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_emit_custom(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(name),
-                FfiConverterDictionaryStringString.lower(attributes), $0
-            )
-        }
+    open func emitCustom(name: String, attributes: [String: String]) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_emit_custom(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(name),
+            FfiConverterDictionaryStringString.lower(attributes), $0
+        )
+    }
     }
 
     /**
      * Like [`emit_custom`](Self::emit_custom), preserving boolean, integer, double and string
      * values. The same core name, key, value and attribute-count limits apply.
      */
-    open func emitCustomTyped(name: String, attributes: [String: AttributeValue]) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_emit_custom_typed(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(name),
-                FfiConverterDictionaryStringTypeAttributeValue.lower(attributes), $0
-            )
-        }
+    open func emitCustomTyped(name: String, attributes: [String: AttributeValue]) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_emit_custom_typed(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(name),
+            FfiConverterDictionaryStringTypeAttributeValue.lower(attributes), $0
+        )
+    }
     }
 
     /**
      * A log record filed under this session even without an ambient span. Credentials in it are
      * masked, as with [`telemetry_log`].
      */
-    open func log(record: LogRecord) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_log(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeLogRecord_lower(record), $0
-            )
-        }
+    open func log(record: LogRecord) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_log(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeLogRecord_lower(record), $0
+        )
+    }
     }
 
     /**
      * One peer connection's whole `getStats()` report and its tracks (MediaStreamTrack id →
      * track sid); the core maps every RTP stream to its track.
      */
-    open func recordPeerStats(report: [RtcStat], tracks: [String: String], timestampNs: UInt64?) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_record_peer_stats(
-                self.uniffiCloneHandle(),
-                FfiConverterSequenceTypeRtcStat.lower(report),
-                FfiConverterDictionaryStringString.lower(tracks),
-                FfiConverterOptionUInt64.lower(timestampNs), $0
-            )
-        }
+    open func recordPeerStats(report: [RtcStat], tracks: [String: String], timestampNs: UInt64?) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_record_peer_stats(
+            self.uniffiCloneHandle(),
+            FfiConverterSequenceTypeRtcStat.lower(report),
+            FfiConverterDictionaryStringString.lower(tracks),
+            FfiConverterOptionUInt64.lower(timestampNs), $0
+        )
+    }
     }
 
     /**
      * One track's whole `getStats()` report; `track_id` is its LiveKit identifier (`TR_…`).
      * The core maps the report (see `record_stats`).
      */
-    open func recordStatsReport(trackId: String, kind: TrackKind, direction: StreamDirection, report: [RtcStat], timestampNs: UInt64?) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_record_stats_report(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(trackId),
-                FfiConverterTypeTrackKind_lower(kind),
-                FfiConverterTypeStreamDirection_lower(direction),
-                FfiConverterSequenceTypeRtcStat.lower(report),
-                FfiConverterOptionUInt64.lower(timestampNs), $0
-            )
-        }
+    open func recordStatsReport(trackId: String, kind: TrackKind, direction: StreamDirection, report: [RtcStat], timestampNs: UInt64?) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_record_stats_report(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(trackId),
+            FfiConverterTypeTrackKind_lower(kind),
+            FfiConverterTypeStreamDirection_lower(direction),
+            FfiConverterSequenceTypeRtcStat.lower(report),
+            FfiConverterOptionUInt64.lower(timestampNs), $0
+        )
+    }
     }
 
     /**
      * An app correlation attribute on every record this room captures from now on; `None`
      * removes it. Same limits as `emit_custom`, at most 64 per room.
      */
-    open func setAttribute(key: String, value: String?) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_set_attribute(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(key),
-                FfiConverterOptionString.lower(value), $0
-            )
-        }
+    open func setAttribute(key: String, value: String?) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_set_attribute(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(key),
+            FfiConverterOptionString.lower(value), $0
+        )
+    }
     }
 
     /**
@@ -5546,26 +5544,24 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
      * the key. Uses the same core validation and capture snapshots: earlier records keep
      * the value they captured.
      */
-    open func setAttributeTyped(key: String, value: AttributeValue?) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_set_attribute_typed(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(key),
-                FfiConverterOptionTypeAttributeValue.lower(value), $0
-            )
-        }
+    open func setAttributeTyped(key: String, value: AttributeValue?) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_set_attribute_typed(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(key),
+            FfiConverterOptionTypeAttributeValue.lower(value), $0
+        )
+    }
     }
 
     /**
      * The room and local participant, on every record this session captures from now on.
      */
-    open func setRoom(room: RoomIdentity) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_set_room(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeRoomIdentity_lower(room), $0
-            )
-        }
+    open func setRoom(room: RoomIdentity) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_set_room(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeRoomIdentity_lower(room), $0
+        )
+    }
     }
 
     /**
@@ -5573,14 +5569,13 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
      * Cheap and idempotent. The core derives the ingest URL (LiveKit Cloud only), reads the
      * grant and expiry, and uploads this room's records with this room's token.
      */
-    open func setServer(url: String, token: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_set_server(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(url),
-                FfiConverterString.lower(token), $0
-            )
-        }
+    open func setServer(url: String, token: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_set_server(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(url),
+            FfiConverterString.lower(token), $0
+        )
+    }
     }
 
     /**
@@ -5610,27 +5605,25 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
     /**
      * The subscription failed; `error_type` is the platform's error name.
      */
-    open func subscribeFailed(sid: String, errorType: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_subscribe_failed(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(sid),
-                FfiConverterString.lower(errorType), $0
-            )
-        }
+    open func subscribeFailed(sid: String, errorType: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_subscribe_failed(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(sid),
+            FfiConverterString.lower(errorType), $0
+        )
+    }
     }
 
     /**
      * Intent to subscribe (autoSubscribe: the remote publish; manual: the call; tracks already
      * in the room at join: at connect): opens `lk.subscribe`.
      */
-    open func subscribeStarted(track: SpanTrack) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_subscribe_started(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeSpanTrack_lower(track), $0
-            )
-        }
+    open func subscribeStarted(track: SpanTrack) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_subscribe_started(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeSpanTrack_lower(track), $0
+        )
+    }
     }
 
     /**
@@ -5638,13 +5631,12 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
      * intent (a fallback, measured from here): `lk.subscribe` opens and `stats_poll_interval_ms`
      * turns fast at once.
      */
-    open func subscribed(track: SpanTrack) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_subscribed(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeSpanTrack_lower(track), $0
-            )
-        }
+    open func subscribed(track: SpanTrack) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_subscribed(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeSpanTrack_lower(track), $0
+        )
+    }
     }
 
     /**
@@ -5662,13 +5654,12 @@ open class TelemetryScope: TelemetryScopeProtocol, @unchecked Sendable {
      * A track left the room (unpublished, unsubscribed, publisher gone): a pending subscribe
      * ends, the track's last RTC window ships, its state is forgotten.
      */
-    open func trackEnded(sid: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryscope_track_ended(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(sid), $0
-            )
-        }
+    open func trackEnded(sid: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryscope_track_ended(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(sid), $0
+        )
+    }
     }
 }
 
@@ -5828,12 +5819,11 @@ open class TelemetrySpan: TelemetrySpanProtocol, @unchecked Sendable {
     /**
      * End as cancelled: the status stays unset and `lk.outcome` is `cancelled`.
      */
-    open func cancel() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryspan_cancel(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func cancel() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryspan_cancel(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -5862,26 +5852,24 @@ open class TelemetrySpan: TelemetrySpanProtocol, @unchecked Sendable {
      * End once; every later call is ignored. `error` becomes `error.type` when the outcome is
      * `Error`.
      */
-    open func end(outcome: SpanOutcome, error: String?) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryspan_end(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeSpanOutcome_lower(outcome),
-                FfiConverterOptionString.lower(error), $0
-            )
-        }
+    open func end(outcome: SpanOutcome, error: String?) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryspan_end(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeSpanOutcome_lower(outcome),
+            FfiConverterOptionString.lower(error), $0
+        )
+    }
     }
 
     /**
      * End with an error; `error` becomes `error.type`.
      */
-    open func fail(error: String) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryspan_fail(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(error), $0
-            )
-        }
+    open func fail(error: String) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryspan_fail(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(error), $0
+        )
+    }
     }
 
     /**
@@ -5898,38 +5886,35 @@ open class TelemetrySpan: TelemetrySpanProtocol, @unchecked Sendable {
     /**
      * The open bag; replaces an existing key. An app-defined span refuses the SDK's keys.
      */
-    open func setAttribute(key: String, value: AttributeValue) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryspan_set_attribute(
-                self.uniffiCloneHandle(),
-                FfiConverterString.lower(key),
-                FfiConverterTypeAttributeValue_lower(value), $0
-            )
-        }
+    open func setAttribute(key: String, value: AttributeValue) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryspan_set_attribute(
+            self.uniffiCloneHandle(),
+            FfiConverterString.lower(key),
+            FfiConverterTypeAttributeValue_lower(value), $0
+        )
+    }
     }
 
     /**
      * The track the operation is about.
      */
-    open func setTrack(track: SpanTrack) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryspan_set_track(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeSpanTrack_lower(track), $0
-            )
-        }
+    open func setTrack(track: SpanTrack) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryspan_set_track(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeSpanTrack_lower(track), $0
+        )
+    }
     }
 
     /**
      * A checkpoint, stamped now. Ignored once the span has ended.
      */
-    open func step(step: SpanStep) {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_telemetryspan_step(
-                self.uniffiCloneHandle(),
-                FfiConverterTypeSpanStep_lower(step), $0
-            )
-        }
+    open func step(step: SpanStep) { try! rustCall {
+        uniffi_livekit_ffi_fn_method_telemetryspan_step(
+            self.uniffiCloneHandle(),
+            FfiConverterTypeSpanStep_lower(step), $0
+        )
+    }
     }
 
     /**
@@ -6092,12 +6077,11 @@ open class TextStreamReader: TextStreamReaderProtocol, @unchecked Sendable {
      * reuses this stream's id, are not affected. Returns at once, so it is safe to call from a
      * cancellation handler.
      */
-    open func close() {
-        try! rustCall {
-            uniffi_livekit_ffi_fn_method_textstreamreader_close(
-                self.uniffiCloneHandle(), $0
-            )
-        }
+    open func close() { try! rustCall {
+        uniffi_livekit_ffi_fn_method_textstreamreader_close(
+            self.uniffiCloneHandle(), $0
+        )
+    }
     }
 
     /**
@@ -7541,16 +7525,18 @@ public struct RoomAgentDispatch: Equatable, Hashable {
     public var deployment: String
     public var attributes: [String: String]
     public var threadId: String
+    public var threadSessionChannel: Int32
 
     /// Default memberwise initializers are never public by default, so we
     /// declare one manually.
-    public init(agentName: String, metadata: String, restartPolicy: Int32, deployment: String, attributes: [String: String], threadId: String) {
+    public init(agentName: String, metadata: String, restartPolicy: Int32, deployment: String, attributes: [String: String], threadId: String, threadSessionChannel: Int32) {
         self.agentName = agentName
         self.metadata = metadata
         self.restartPolicy = restartPolicy
         self.deployment = deployment
         self.attributes = attributes
         self.threadId = threadId
+        self.threadSessionChannel = threadSessionChannel
     }
 }
 
@@ -7569,7 +7555,8 @@ public struct FfiConverterTypeRoomAgentDispatch: FfiConverterRustBuffer {
             restartPolicy: FfiConverterInt32.read(from: &buf),
             deployment: FfiConverterString.read(from: &buf),
             attributes: FfiConverterDictionaryStringString.read(from: &buf),
-            threadId: FfiConverterString.read(from: &buf)
+            threadId: FfiConverterString.read(from: &buf),
+            threadSessionChannel: FfiConverterInt32.read(from: &buf)
         )
     }
 
@@ -7580,6 +7567,7 @@ public struct FfiConverterTypeRoomAgentDispatch: FfiConverterRustBuffer {
         FfiConverterString.write(value.deployment, into: &buf)
         FfiConverterDictionaryStringString.write(value.attributes, into: &buf)
         FfiConverterString.write(value.threadId, into: &buf)
+        FfiConverterInt32.write(value.threadSessionChannel, into: &buf)
     }
 }
 
@@ -11043,12 +11031,11 @@ public func polledOutgoingDataStreamManager(registry: RemoteParticipantRegistryD
  * forwarded entries on to `telemetry_log`.
 
  */
-public func logForwardBootstrap(level: LogForwardFilter) {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_log_forward_bootstrap(
-            FfiConverterTypeLogForwardFilter_lower(level), $0
-        )
-    }
+public func logForwardBootstrap(level: LogForwardFilter) { try! rustCall {
+    uniffi_livekit_ffi_fn_func_log_forward_bootstrap(
+        FfiConverterTypeLogForwardFilter_lower(level), $0
+    )
+}
 }
 
 /**
@@ -11111,14 +11098,13 @@ public func connectSignalSession(url: String, token: String, options: SignalOpti
  * queued work, running exporters and drains. [`TelemetryError::AtCapacity`] changes no installed
  * pipeline, cache or instruments. Controls, external scopes and total memory are not bounded.
  */
-public func telemetryConfigure(config: TelemetryConfig, transport: TelemetryTransport?, instruments: [TelemetryInstrument]) throws {
-    try rustCallWithError(FfiConverterTypeTelemetryError_lift) {
-        uniffi_livekit_ffi_fn_func_telemetry_configure(
-            FfiConverterTypeTelemetryConfig_lower(config),
-            FfiConverterOptionTypeTelemetryTransport.lower(transport),
-            FfiConverterSequenceTypeTelemetryInstrument.lower(instruments), $0
-        )
-    }
+public func telemetryConfigure(config: TelemetryConfig, transport: TelemetryTransport?, instruments: [TelemetryInstrument]) throws { try rustCallWithError(FfiConverterTypeTelemetryError_lift) {
+    uniffi_livekit_ffi_fn_func_telemetry_configure(
+        FfiConverterTypeTelemetryConfig_lower(config),
+        FfiConverterOptionTypeTelemetryTransport.lower(transport),
+        FfiConverterSequenceTypeTelemetryInstrument.lower(instruments), $0
+    )
+}
 }
 
 /**
@@ -11145,12 +11131,11 @@ public func telemetryConfigurePulled(config: TelemetryConfig, instruments: [Tele
 /**
  * Audio route, interruption, denied permission: a process-level record built by the core.
  */
-public func telemetryDeviceEvent(event: DeviceEvent) {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_telemetry_device_event(
-            FfiConverterTypeDeviceEvent_lower(event), $0
-        )
-    }
+public func telemetryDeviceEvent(event: DeviceEvent) { try! rustCall {
+    uniffi_livekit_ffi_fn_func_telemetry_device_event(
+        FfiConverterTypeDeviceEvent_lower(event), $0
+    )
+}
 }
 
 /**
@@ -11181,10 +11166,9 @@ public func telemetryDiagnostics() -> String {
  * lifecycle lock, before this returns: it must not block on the caller's queue and must not
  * call back into configure, disable, flush or shutdown.
  */
-public func telemetryDisable() {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_telemetry_disable($0)
-    }
+public func telemetryDisable() { try! rustCall {
+    uniffi_livekit_ffi_fn_func_telemetry_disable($0)
+}
 }
 
 /**
@@ -11201,12 +11185,11 @@ public func telemetryDisconnectReason(proto: Int32) -> DisconnectReason {
 /**
  * A process-level event (outside any room).
  */
-public func telemetryEmit(event: TelemetryEvent) {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_telemetry_emit(
-            FfiConverterTypeTelemetryEvent_lower(event), $0
-        )
-    }
+public func telemetryEmit(event: TelemetryEvent) { try! rustCall {
+    uniffi_livekit_ffi_fn_func_telemetry_emit(
+        FfiConverterTypeTelemetryEvent_lower(event), $0
+    )
+}
 }
 
 /**
@@ -11248,12 +11231,11 @@ public func telemetryIsDisabled() -> Bool {
  * `emit_custom`, `set_attribute`, span attributes) are exported as given. While telemetry is
  * off the line is dropped unread: no masking, no copy.
  */
-public func telemetryLog(record: LogRecord) {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_telemetry_log(
-            FfiConverterTypeLogRecord_lower(record), $0
-        )
-    }
+public func telemetryLog(record: LogRecord) { try! rustCall {
+    uniffi_livekit_ffi_fn_func_telemetry_log(
+        FfiConverterTypeLogRecord_lower(record), $0
+    )
+}
 }
 
 /**
@@ -11282,24 +11264,22 @@ public func telemetryScope() -> TelemetryScope? {
  * 128 bytes, values up to 1024, at most 64 keys, never `session.id`, `error.type` or
  * `lk.outcome`; anything else is rejected and counted.
  */
-public func telemetrySetAttribute(key: String, value: AttributeValue?) {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_telemetry_set_attribute(
-            FfiConverterString.lower(key),
-            FfiConverterOptionTypeAttributeValue.lower(value), $0
-        )
-    }
+public func telemetrySetAttribute(key: String, value: AttributeValue?) { try! rustCall {
+    uniffi_livekit_ffi_fn_func_telemetry_set_attribute(
+        FfiConverterString.lower(key),
+        FfiConverterOptionTypeAttributeValue.lower(value), $0
+    )
+}
 }
 
 /**
  * The device's current state; drives the upload cadence and yields change events.
  */
-public func telemetrySetDeviceState(state: DeviceState) {
-    try! rustCall {
-        uniffi_livekit_ffi_fn_func_telemetry_set_device_state(
-            FfiConverterTypeDeviceState_lower(state), $0
-        )
-    }
+public func telemetrySetDeviceState(state: DeviceState) { try! rustCall {
+    uniffi_livekit_ffi_fn_func_telemetry_set_device_state(
+        FfiConverterTypeDeviceState_lower(state), $0
+    )
+}
 }
 
 /**
@@ -11563,6 +11543,9 @@ private let initializationResult: InitializationResult = {
     if uniffi_livekit_ffi_checksum_method_outgoingpacketqueue_next_batch() != 36839 {
         return InitializationResult.apiChecksumMismatch
     }
+    if uniffi_livekit_ffi_checksum_method_localdatatrackmanager_handle_sfu_demand_update() != 28349 {
+        return InitializationResult.apiChecksumMismatch
+    }
     if uniffi_livekit_ffi_checksum_method_localdatatrackmanager_handle_sfu_publish_response() != 39545 {
         return InitializationResult.apiChecksumMismatch
     }
@@ -11732,6 +11715,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if uniffi_livekit_ffi_checksum_method_telemetryspan_total_secs() != 27252 {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if uniffi_livekit_ffi_checksum_method_localdatatrack_has_subscribers() != 55588 {
         return InitializationResult.apiChecksumMismatch
     }
     if uniffi_livekit_ffi_checksum_method_localdatatrack_info() != 63835 {
